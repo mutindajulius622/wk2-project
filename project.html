@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fidacuties - Vote for the Cutest Animal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f7f7;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .animals-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .animals-section {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .animal-list {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .animal-list h2 {
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #6a11cb;
+            color: #333;
+        }
+        
+        .animal-item {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: #f3f3f3;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .animal-item:hover {
+            background: #e9e9e9;
+            transform: translateX(5px);
+        }
+        
+        .animal-item.active {
+            background: #6a11cb;
+            color: white;
+        }
+        
+        .animal-details {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .animal-details h2 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .animal-image {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .votes {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #6a11cb;
+            font-weight: bold;
+        }
+        
+        .vote-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .vote-btn {
+            background: #6a11cb;
+            color: white;
+        }
+        
+        .vote-btn:hover {
+            background: #2575fc;
+            transform: translateY(-3px);
+        }
+        
+        .reset-btn {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            background: #ee5253;
+            transform: translateY(-3px);
+        }
+        
+        .add-animal-form {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .add-animal-form h2 {
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #6a11cb;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .submit-btn {
+            background: #6a11cb;
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .submit-btn:hover {
+            background: #2575fc;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            background: #333;
+            color: white;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Fidacuties</h1>
+        <p>Vote for the cutest animal!</p>
+    </header>
+    
+    <div class="container">
+        <div class="animals-section">
+            <div class="animal-list">
+                <h2>Animals</h2>
+                <ul id="animals-container">
+                    <!-- Animal list will be populated by JavaScript -->
+                </ul>
+            </div>
+            
+            <div class="animal-details">
+                <h2>Animal Details</h2>
+                <div id="no-selection" class="hidden">
+                    <p>Select an animal from the list to see details</p>
+                </div>
+                <div id="details-container" class="hidden">
+                    <img id="animal-image" class="animal-image" src="" alt="Animal image">
+                    <h3 id="animal-name"></h3>
+                    <div class="votes">Votes: <span id="vote-count">0</span></div>
+                    <div class="vote-buttons">
+                        <button id="vote-btn" class="vote-btn">Vote</button>
+                        <button id="reset-btn" class="reset-btn">Reset Votes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="add-animal-form">
+            <h2>Add a New Animal</h2>
+            <form id="add-animal-form">
+                <div class="form-group">
+                    <label for="name">Animal Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="image">Image URL</label>
+                    <input type="url" id="image" name="image" required>
+                </div>
+                <button type="submit" class="submit-btn">Add Animal</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Fidacuties &copy; 2023 - Vote for the cutest animal!</p>
+    </footer>
+
+    <script>
+        // State management
+        let animals = [];
+        let selectedAnimal = null;
+
+        // DOM elements
+        const animalsContainer = document.getElementById('animals-container');
+        const noSelectionElement = document.getElementById('no-selection');
+        const detailsContainer = document.getElementById('details-container');
+        const animalImage = document.getElementById('animal-image');
+        const animalName = document.getElementById('animal-name');
+        const voteCount = document.getElementById('vote-count');
+        const voteBtn = document.getElementById('vote-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const addAnimalForm = document.getElementById('add-animal-form');
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchAnimals();
+            setupEventListeners();
+        });
+
+        // Fetch animals from the server
+        function fetchAnimals() {
+            fetch('http://localhost:3000/characters')
+                .then(response => response.json())
+                .then(data => {
+                    animals = data;
+                    renderAnimalList();
+                })
+                .catch(error => {
+                    console.error('Error fetching animals:', error);
+                    animalsContainer.innerHTML = '<p>Failed to load animals. Please make sure the server is running.</p>';
+                });
+        }
+
+        // Render the animal list
+        function renderAnimalList() {
+            animalsContainer.innerHTML = '';
+            
+            animals.forEach(animal => {
+                const li = document.createElement('li');
+                li.textContent = animal.name;
+                li.className = 'animal-item';
+                if (selectedAnimal && selectedAnimal.id === animal.id) {
+                    li.classList.add('active');
+                }
+                
+                li.addEventListener('click', () => {
+                    selectAnimal(animal.id);
+                });
+                
+                animalsContainer.appendChild(li);
+            });
+        }
+
+        // Select an animal to show details
+        function selectAnimal(animalId) {
+            // Try to find animal in our local data first
+            const animal = animals.find(a => a.id === animalId);
+            
+            if (animal) {
+                selectedAnimal = animal;
+                updateAnimalDetails();
+                renderAnimalList(); // Update active class
+            } else {
+                // If not found, fetch from server
+                fetch(http://localhost:3000/characters/${animalId})
+                    .then(response => response.json())
+                    .then(animal => {
+                        selectedAnimal = animal;
+                        updateAnimalDetails();
+                        renderAnimalList(); // Update active class
+                    })
+                    .catch(error => {
+                        console.error('Error fetching animal details:', error);
+                    });
+            }
+        }
+
+        // Update animal details in the UI
+        function updateAnimalDetails() {
+            if (selectedAnimal) {
+                noSelectionElement.classList.add('hidden');
+                detailsContainer.classList.remove('hidden');
+                
+                animalImage.src = selectedAnimal.image;
+                animalImage.alt = selectedAnimal.name;
+                animalName.textContent = selectedAnimal.name;
+                voteCount.textContent = selectedAnimal.votes || 0;
+            } else {
+                noSelectionElement.classList.remove('hidden');
+                detailsContainer.classList.add('hidden');
+            }
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Vote button
+            voteBtn.addEventListener('click', () => {
+                if (selectedAnimal) {
+                    selectedAnimal.votes = (selectedAnimal.votes || 0) + 1;
+                    voteCount.textContent = selectedAnimal.votes;
+                    
+                    // Update the animal in the list
+                    const index = animals.findIndex(a => a.id === selectedAnimal.id);
+                    if (index !== -1) {
+                        animals[index] = selectedAnimal;
+                    }
+                }
+            });
+            
+            // Reset votes button
+            resetBtn.addEventListener('click', () => {
+                if (selectedAnimal) {
+                    selectedAnimal.votes = 0;
+                    voteCount.textContent = selectedAnimal.votes;
+                    
+                    // Update the animal in the list
+                    const index = animals.findIndex(a => a.id === selectedAnimal.id);
+                    if (index !== -1) {
+                        animals[index] = selectedAnimal;
+                    }
+                }
+            });
+            
+            // Add animal form
+            addAnimalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const image = document.getElementById('image').value;
+                
+                const newAnimal = {
+                    name: name,
+                    image: image,
+                    votes: 0
+                };
+                
+                // Add to server
+                fetch('http://localhost:3000/characters', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(newAnimal)
+                })
+                .then(response => response.json())
+                .then(animal => {
+                    // Add to local list
+                    animals.push(animal);
+                    renderAnimalList();
+                    
+                    // Reset form
+                    addAnimalForm.reset();
+                    
+                    alert('Animal added successfully!');
+                })
+                .catch(error => {
+                    console.error('Error adding animal:', error);
+                    alert('Failed to add animal. Please try again.');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
