@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fidacuties - Vote for the Cutest Animal</title>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+    <header>
+        <h1>Fidacuties</h1>
+        <p>Vote for the cutest animal!</p>
+    </header>
+    
+    <div class="container">
+        <div class="animals-section">
+            <div class="animal-list">
+                <h2>Animals</h2>
+                <ul id="animals-container">
+                    <!-- Animal list will be populated by JavaScript -->
+                </ul>
+            </div>
+            
+            <div class="animal-details">
+                <h2>Animal Details</h2>
+                <div id="no-selection">
+                    <p>Select an animal from the list to see details</p>
+                </div>
+                <div id="details-container" class="hidden">
+                    <img id="animal-image" class="animal-image" src="" alt="Animal image">
+                    <h3 id="animal-name"></h3>
+                    <div class="votes">Votes: <span id="vote-count">0</span></div>
+                    <div class="vote-buttons">
+                        <button id="vote-btn" class="vote-btn">Vote</button>
+                        <button id="reset-btn" class="reset-btn">Reset Votes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="add-animal-form">
+            <h2>Add a New Animal</h2>
+            <form id="add-animal-form">
+                <div class="form-group">
+                    <label for="name">Animal Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="image">Image URL</label>
+                    <input type="url" id="image" name="image" required>
+                </div>
+                <button type="submit" class="submit-btn">Add Animal</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Fidacuties &copy; 2023 - Vote for the cutest animal!</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
